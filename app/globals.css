@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Strict Two-Color Palette: Black & Instagram Pink (#E1306C) */
+:root {
+  --bg-canvas: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-muted: #f4f4f5;
+  --text-primary: #0a0a0a;
+  --text-secondary: #404040;
+  --text-muted: #737373;
+  --border-subtle: #e5e5e5;
+  --border-strong: #d4d4d4;
+  --accent: #e1306c;
+  --accent-hover: #c8235b;
+  --accent-bright: #ff4d88;
+  --accent-soft: rgba(225, 48, 108, 0.09);
+  --glass-bg: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(229, 229, 229, 0.95);
+  --card-shadow: 0 12px 32px -12px rgba(10, 10, 10, 0.08);
+  --pink-glow: 0 14px 34px -10px rgba(225, 48, 108, 0.28);
+}
+
+.dark {
+  --bg-canvas: #050505;
+  --bg-surface: #0d0d0d;
+  --bg-muted: #171717;
+  --text-primary: #ffffff;
+  --text-secondary: #d4d4d4;
+  --text-muted: #a3a3a3;
+  --border-subtle: #262626;
+  --border-strong: #3a3a3a;
+  --accent: #e1306c;
+  --accent-hover: #ff4d88;
+  --accent-bright: #ff5e94;
+  --accent-soft: rgba(225, 48, 108, 0.16);
+  --glass-bg: rgba(13, 13, 13, 0.84);
+  --glass-border: rgba(38, 38, 38, 0.92);
+  --card-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.72);
+  --pink-glow: 0 16px 38px -10px rgba(225, 48, 108, 0.36);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light dark;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark body {
+  letter-spacing: 0.005em;
+}
+
+/* Accessible focus outlines across all interactive controls */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Balanced headlines to prevent orphan trailing words */
+.text-balance-heading {
+  text-wrap: balance;
+}
+
+/* Glassmorphism workspace card */
+.glass-surface {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--card-shadow);
+}
+
+/* Standard Dual-Theme Surface Cards */
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+}
+
+.surface-card-pink {
+  background: linear-gradient(145deg, rgba(225, 48, 108, 0.08) 0%, var(--bg-surface) 62%);
+  border: 1px solid rgba(225, 48, 108, 0.32);
+  box-shadow: var(--pink-glow);
+}
+
+.dark .surface-card-pink {
+  background: linear-gradient(145deg, rgba(225, 48, 108, 0.16) 0%, #0d0d0d 62%);
+  border: 1px solid rgba(225, 48, 108, 0.38);
+}
+
+/* Sculpted 3D Icon Surfaces (Black + Instagram Pink) */
+.icon-3d-pink {
+  background: linear-gradient(145deg, #ff5891 0%, #e1306c 52%, #9e1746 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+    inset 0 -3px 6px rgba(110, 10, 44, 0.55),
+    0 6px 0 -2px #7a1034,
+    0 12px 22px -6px rgba(225, 48, 108, 0.48);
+}
+
+.icon-3d-black {
+  background: linear-gradient(145deg, #323232 0%, #171717 55%, #050505 100%);
+  border: 1px solid rgba(225, 48, 108, 0.34);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.18),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.75),
+    0 5px 0 -2px #000000,
+    0 10px 20px -6px rgba(0, 0, 0, 0.42);
+}
+
+/* Hero pink ambient aura */
+@keyframes hero-aura-drift {
+  0%,
+  100% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(-50%, 10px, 0) scale(1.06);
+    opacity: 0.92;
+  }
+}
+
+.animate-hero-aura {
+  animation: hero-aura-drift 10s ease-in-out infinite;
+}
+
+/* Respect reduced motion across all transitions and animations */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-aura {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

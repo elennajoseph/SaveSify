@@ -1,0 +1,28 @@
+# Savesify (savesify.com)
+
+> Responsible web utility for saving public Instagram videos, Reels, photos, carousels, Stories, Highlights, and profile pictures that you own or have explicit permission to use.
+
+Savesify requires no Instagram login, stores zero downloaded media files on its servers, enforces strict domain allowlists and SSRF protections, and maintains a permanent rightsholder removal blocklist. By default, deployments run in Demo Preview Mode (`ENABLE_LIVE_LOOKUP=false`) behind a pluggable `MediaProvider` interface.
+
+## Core Tools
+- [Savesify Home Tool](https://savesify.com/): Paste a public instagram.com or instagr.am link.
+- [Instagram Video Downloader](https://savesify.com/instagram-video-downloader): Public feed and video posts.
+- [Instagram Reels Downloader](https://savesify.com/instagram-reels-downloader): Vertical 9:16 public Reels.
+- [Instagram Photo & Carousel Downloader](https://savesify.com/instagram-photo-downloader): Single photos and multi-slide public carousels.
+- [Instagram Story & Highlights Downloader](https://savesify.com/instagram-story-downloader): Public Stories and Highlights (no anonymous viewing or private stories).
+- [Instagram Profile Picture Viewer & Saver](https://savesify.com/instagram-profile-picture-downloader): Clean square public profile avatars.
+
+## Guides & Documentation
+- [Device How-To Guides](https://savesify.com/how-to): Instructions for iPhone, Android, Windows, and Mac.
+- [Frequently Asked Questions](https://savesify.com/faq): Privacy, cache TTL, Demo Mode, and supported URLs.
+- [Editorial Guides](https://savesify.com/blog): Creator archiving workflows, copyright etiquette, and format comparisons.
+- [About & Editorial Policy](https://savesify.com/about): Editorial team and accuracy standards.
+
+## Safety, Privacy & Legal
+- [Responsible Use Guidelines](https://savesify.com/responsible-use): Own content or explicit permission only.
+- [Copyright Removal Request](https://savesify.com/copyright-removal-request): Permanent URL and account blocklist form.
+- [DMCA & Repeat-Infringer Policy](https://savesify.com/dmca)
+- [Privacy Policy](https://savesify.com/privacy-policy)
+- [Cookie Policy](https://savesify.com/cookie-policy)
+- [Terms of Use](https://savesify.com/terms)
+- [Disclaimer](https://savesify.com/disclaimer)
